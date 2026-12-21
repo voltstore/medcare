@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+const { c } = Astro.props;
+const { L } = c;
+const F = L.form;
+---
+{c.mainWa ? (
+  <form class="book-form" id="bookForm" novalidate data-wa={c.mainWa} data-greet={F.greet}>
+    <h3>{F.title}</h3>
+    <div class="grid2">
+      <label><span>{F.name}</span><input name="name" autocomplete="name" required /><em data-err={F.errName}></em></label>
+      <label><span>{F.phone}</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05XXXXXXXX" required /><em data-err={F.errPhone}></em></label>
+    </div>
+    <fieldset class="chips-pick" data-req>
+      <legend>{F.branch}</legend>
+      {c.branches.map((b, i) => <label><input type="radio" name="branch" value={b.name} checked={i === 0} /><span>{b.name}</span></label>)}
+    </fieldset>
+    <div class="grid2">
+      <label><span>{F.service}</span>
+        <select name="service"><option value="">{F.anyService}</option>{c.services.map((s) => <option value={s.title} data-key={s.key}>{s.title}</option>)}</select>
+      </label>
+      <label><span>{F.doctor}</span>
+        <select name="doctor"><option value="">{F.anyDoctor}</option>{c.doctors.map((d) => <option value={d.name} data-spec={d.spec}>{d.name}</option>)}</select>
+      </label>
+    </div>
+    <fieldset class="chips-pick">
+      <legend>{F.time}</legend>
+      {F.times.map((x, i) => <label><input type="radio" name="time" value={x} checked={i === 2} /><span>{x}</span></label>)}
+    </fieldset>
+    <label><span>{F.note}</span><textarea name="note" rows="3"></textarea></label>
+    <button class="btn wide" type="submit"><Icon name="whatsapp" size={18} sw={1.7} /><span>{F.send}</span></button>
+    <p class="hint">{F.hint}</p>
+  </form>
+) : (
+  <div class="book-call">
+    <span class="ring" aria-hidden="true"><Icon name="phone" size={30} sw={1.4} /></span>
+    <h3>{F.callTitle}</h3>
+    <p>{F.callText}</p>
+    {c.phone && <a class="num" href={c.phoneTel} dir="ltr">{c.phone}</a>}
+    {c.phone && <a class="btn wide" href={c.phoneTel}><Icon name="phone" size={18} sw={1.7} /><span>{L.call}</span></a>}
+    <ul class="mini-hours">
+      {c.branches.map((b) => <li><b>{b.name}</b>{b.hours.map(([d, h]) => <span>{d}: <i dir="auto">{h}</i></span>)}</li>)}
+    </ul>
+  </div>
+)}

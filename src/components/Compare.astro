@@ -1,0 +1,17 @@
+---
+const { c, x } = Astro.props;
+const { L } = c;
+---
+<figure class="case r">
+  <div class="cmp" data-cmp style="--p:50%">
+    <img class="after" src={x.after} alt={`${x.title} — ${L.after}`} loading="lazy" decoding="async" />
+    <div class="before"><img src={x.before} alt={`${x.title} — ${L.before}`} loading="lazy" decoding="async" /></div>
+    <span class="tag b">{L.before}</span><span class="tag a">{L.after}</span>
+    <span class="handle" aria-hidden="true"><i></i></span>
+    <input type="range" min="0" max="100" value="50" aria-label={`${L.before} / ${L.after}`} />
+  </div>
+  <figcaption>
+    <b>{x.title}</b>
+    {x.doctor && <button type="button" class="link" data-doc={x.doctor.id}>{L.caseBy}: {x.doctor.name}</button>}
+  </figcaption>
+</figure>

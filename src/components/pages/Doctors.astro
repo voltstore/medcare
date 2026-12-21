@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import DoctorCard from '../DoctorCard.astro';
+import Cta from '../Cta.astro';
+import { ctx, SPECS } from '../../i18n.js';
+const { lang } = Astro.props;
+const c = ctx(lang, 'doctors');
+const { L } = c;
+const count = (k) => (k === 'all' ? c.doctors.length : k === 'consultants' ? c.doctors.filter((d) => d.rank === 'consultant').length : c.doctors.filter((d) => d.spec === k).length);
+const filters = ['all', 'consultants', ...SPECS].filter((k) => count(k) > 0);
+---
+<Base lang={lang} page="doctors" title={L.nav.doctors} desc={L.pageDoctorsLead}>
+  <PageHero eyebrow={L.teamEyebrow} title={L.pageDoctors} lead={L.pageDoctorsLead} />
+  <section class="docs-sec">
+    <div class="wrap">
+      <div class="filters r" role="tablist" data-filters>
+        {filters.map((k, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-f={k}>{L.spec[k]}<sup>{count(k)}</sup></button>)}
+      </div>
+      <div class="doc-grid" data-grid>
+        {c.doctors.map((d) => <DoctorCard c={c} d={d} />)}
+      </div>
+    </div>
+  </section>
+  <Cta c={c} />
+</Base>

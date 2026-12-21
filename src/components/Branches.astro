@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+const { c } = Astro.props;
+const { L } = c;
+---
+<div class="branches">
+  {c.branches.map((b, i) => (
+    <article class="branch r" style={`--d:${i * 0.08}s`}>
+      {b.img && (
+        <div class="draw" data-draw>
+          <img class="ghost" src={b.img} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          <div class="ink"><img src={b.img} alt={b.name} loading="lazy" decoding="async" /></div>
+          <span class="pen" aria-hidden="true"></span>
+        </div>
+      )}
+      <div class="b-body">
+        <small class="idx">0{i + 1}</small>
+        <h3>{b.name}</h3>
+        <p class="addr"><Icon name="pin" size={18} sw={1.6} />{b.address}</p>
+        <ul class="hours" aria-label={L.hours}>
+          {b.hours.map(([d, h]) => <li><span>{d}</span><b dir="auto">{h}</b></li>)}
+        </ul>
+        <div class="b-actions">
+          {b.map_link && <a class="btn ghost sm" href={b.map_link} target="_blank" rel="noopener"><Icon name="pin" size={16} sw={1.8} /><span>{L.openMap}</span></a>}
+          {b.tel && <a class="btn sm" href={b.tel}><Icon name="phone" size={16} sw={1.8} /><span dir="ltr">{b.phone}</span></a>}
+        </div>
+      </div>
+    </article>
+  ))}
+</div>

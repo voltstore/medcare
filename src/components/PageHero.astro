@@ -1,0 +1,12 @@
+---
+const { eyebrow, title, lead } = Astro.props;
+---
+<section class="phero">
+  <div class="wrap">
+    <p class="eyebrow r">{eyebrow}</p>
+    <h1 class="h-xl split">{title.split('\n').map((l) => <span class="ln"><span>{l}</span></span>)}</h1>
+    {lead && <p class="lead r">{lead}</p>}
+    <slot />
+  </div>
+  <span class="phero-line" aria-hidden="true"></span>
+</section>

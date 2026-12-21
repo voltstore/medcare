@@ -1,0 +1,17 @@
+---
+const { c, d, cls = '' } = Astro.props;
+---
+<button type="button" class:list={['doc', cls, { cons: d.rank === 'consultant' }]} data-doc={d.id} data-spec={d.spec} data-rank={d.rank}>
+  <span class="arch">
+    {d.img ? (
+      <img src={d.img} alt={d.name} loading="lazy" decoding="async" width="360" height="450" />
+    ) : (
+      <span class="mono" aria-hidden="true"><i>{c.initials(d.name)}</i></span>
+    )}
+    <span class="rank">{d.rankLabel}</span>
+  </span>
+  <span class="doc-meta">
+    <b>{d.name}</b>
+    <small>{d.title}</small>
+  </span>
+</button>

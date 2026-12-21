@@ -1,0 +1,134 @@
+---
+import '../styles/global.css';
+import { ctx, PAGES } from '../i18n.js';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import Socials from '../components/Socials.astro';
+const { lang = 'ar', page = 'index', title: pageTitle = '', desc: pageDesc = '' } = Astro.props;
+const c = ctx(lang, page);
+const { isAr, L, site, t, root, href } = c;
+const b = site.brand;
+const name = t(b, 'name');
+const short = t(b, 'short');
+const title = page === 'index' ? `${short} | ${name}` : `${pageTitle} | ${short}`;
+const desc = pageDesc || t(site.hero, 'subtitle');
+const siteUrl = Astro.site ? Astro.site.href.replace(/\/$/, '') : '';
+const file = page === 'index' ? '' : `${page}.html`;
+const shareImg = c.has(b.share_image) ? siteUrl + b.share_image : siteUrl + '/favicon.png';
+const bookHref = href('contact') + '#book';
+// Data for the doctor sheet (one copy per page, read by main.js)
+const docData = Object.fromEntries(c.doctors.map((d) => [d.id, {
+  name: d.name, title: d.title, rank: d.rankLabel, isCons: d.rank === 'consultant', spec: d.specLabel, img: d.img, female: d.female, ini: c.initials(d.name),
+  days: d.days, quals: d.quals, exp: d.exp, book: d.book,
+  branches: d.branchIds.map((id) => c.branch(id)?.name).filter(Boolean),
+  reviews: c.reviews.filter((r) => r.doctor?.id === d.id).map((r) => r.text),
+}]));
+const sheetL = { quals: L.quals, exp: L.exp, days: L.days, book: L.bookDoc, reviews: L.reviewsOf, call: L.call, phone: c.phone, phoneTel: c.phoneTel, bookPage: bookHref, bookLabel: L.book };
+---
+<!doctype html>
+<html lang={lang} dir={isAr ? 'rtl' : 'ltr'} class="no-js" data-root={root} data-page={page}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#f4f4f2" />
+    {site.demo !== false && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href={`${root}favicon.svg`} />
+    <link rel="icon" type="image/png" href={`${root}favicon.png`} />
+    <link rel="apple-touch-icon" href={`${root}favicon.png`} />
+    <link rel="alternate" hreflang="ar" href={`${siteUrl}/${file}`} />
+    <link rel="alternate" hreflang="en" href={`${siteUrl}/en/${file}`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={shareImg} />
+    <meta property="og:locale" content={isAr ? 'ar_SA' : 'en_US'} />
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+      try { if (!sessionStorage.getItem('mc-intro')) { document.documentElement.classList.add('intro'); sessionStorage.setItem('mc-intro', '1'); } } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div class="curtain" aria-hidden="true"><Logo c={c} size={64} uid="cur" /></div>
+
+    <header class="nav" id="nav">
+      <div class="bar">
+        <a class="brand" href={href('index')} aria-label={name}><Logo c={c} size={38} uid="nav" /></a>
+        <nav class="links" aria-label="main">
+          {PAGES.map((p) => <a href={href(p)} class:list={[{ on: p === page }]}>{L.nav[p]}</a>)}
+        </nav>
+        <div class="end">
+          <a class="lang" href={c.otherHref} hreflang={isAr ? 'en' : 'ar'}>{L.langLabel}</a>
+          <a class="btn sm" href={bookHref}><span>{L.book}</span><Icon name="arrow" size={16} sw={2} class="flip" /></a>
+          <button class="burger" id="burger" type="button" aria-label="menu" aria-expanded="false"><i></i><i></i></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="menu" id="menu" aria-hidden="true">
+      <nav>
+        {PAGES.map((p, i) => <a href={href(p)} style={`--i:${i}`}><small>{c.pad2(i)}</small>{L.nav[p]}</a>)}
+      </nav>
+      <div class="menu-foot">
+        {c.phone && <a href={c.phoneTel}><span>{L.unified}</span><b dir="ltr">{c.phone}</b></a>}
+        <Socials c={c} cls="menu-soc" />
+      </div>
+    </div>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="f-top">
+          <div class="f-brand">
+            <Logo c={c} size={54} uid="foot" />
+            <p>{name}</p>
+            <small>{t(b, 'tagline')} · {t(b, 'city')}</small>
+          </div>
+          <nav class="f-nav">
+            {PAGES.map((p) => <a href={href(p)}>{L.nav[p]}</a>)}
+          </nav>
+          <div class="f-branches">
+            {c.branches.map((x) => (
+              <div>
+                <b>{x.name}</b>
+                <span>{x.address}</span>
+                {x.map_link && <a href={x.map_link} target="_blank" rel="noopener">{L.openMap}</a>}
+              </div>
+            ))}
+          </div>
+          <div class="f-call">
+            <small>{L.unified}</small>
+            {c.phone && <a class="big" href={c.phoneTel} dir="ltr">{c.phone}</a>}
+            <small class="f-follow">{L.follow}</small>
+            <Socials c={c} cls="f-soc" />
+          </div>
+        </div>
+        <div class="huge" aria-hidden="true">MEDCARE</div>
+        <div class="row">
+          <span>© {new Date().getFullYear()} {name} · {L.rights}</span>
+          <span dir="ltr">Madinah · Saudi Arabia</span>
+        </div>
+      </div>
+    </footer>
+
+    <a class="fab" href={c.bookLink || c.phoneTel} target={c.bookLink ? '_blank' : undefined} rel="noopener" aria-label={L.book}>
+      <Icon name={c.bookLink ? 'whatsapp' : 'phone'} size={24} sw={1.7} />
+    </a>
+
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="sheet-panel">
+        <button class="sheet-x" id="sheetX" type="button" aria-label={L.close}>×</button>
+        <div class="sheet-body" id="sheetBody"></div>
+      </div>
+    </div>
+
+    <script type="application/json" id="mcData" set:html={JSON.stringify({ docs: docData, L: sheetL })} />
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

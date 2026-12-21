@@ -1,0 +1,217 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import DoctorCard from '../DoctorCard.astro';
+import Compare from '../Compare.astro';
+import Branches from '../Branches.astro';
+import Cta from '../Cta.astro';
+import { ctx } from '../../i18n.js';
+const { lang } = Astro.props;
+const c = ctx(lang, 'index');
+const { L, site, t, href } = c;
+const H = site.hero;
+const stats = Object.values(site.stats).filter((s) => c.has(s.value));
+const vIcons = ['cap', 'scope', 'smile', 'card'];
+const values = Object.values(site.values).filter((v) => c.has(t(v, 'title')));
+const consultants = c.doctors.filter((d) => d.rank === 'consultant');
+const words = t(site.about, 'text').split(/\s+/);
+const half = Math.ceil(c.reviews.length / 2);
+const rows = [c.reviews.slice(0, half), c.reviews.slice(half)];
+const nDocs = c.doctors.length, nCons = consultants.length, nBr = c.branches.length;
+const pay = site.pay || {};
+---
+<Base lang={lang} page="index">
+  <section class="hero" id="hero">
+    <div class="hero-bg" aria-hidden="true"><span class="sweep"></span></div>
+    <div class="hero-stage" aria-hidden="true">
+      <canvas id="hero3d"></canvas>
+      <img class="hero-fallback" src={c.u('/uploads/mark.svg')} alt="" width="320" height="233" />
+      <span class="floor"></span>
+    </div>
+    <div class="wrap hero-in">
+      <p class="eyebrow hero-eye">{t(H, 'eyebrow')}</p>
+      <h1 class="h-hero split">{t(H, 'title').split('\n').map((l) => <span class="ln"><span>{l}</span></span>)}</h1>
+      <p class="lead hero-lead">{t(H, 'subtitle')}</p>
+      <div class="hero-cta">
+        <a class="btn" href={href('contact') + '#book'}><span>{L.heroBook}</span><Icon name="arrow" size={16} sw={2} class="flip" /></a>
+        <a class="btn ghost" href={href('doctors')}><span>{L.heroDoctors}</span></a>
+      </div>
+      <ul class="hero-stats">
+        <li><b data-count={nDocs}>{nDocs}</b><span>{L.heroStats[0]}</span></li>
+        <li><b data-count={nCons}>{nCons}</b><span>{L.heroStats[1]}</span></li>
+        <li><b data-count={nBr}>{nBr}</b><span>{L.heroStats[2]}</span></li>
+      </ul>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span>{L.scroll}</span><i></i></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      {[0, 1].map(() => L.marquee.map((m) => <span>{m}<i>✦</i></span>))}
+    </div>
+  </div>
+
+  <section class="statement">
+    <div class="wrap">
+      <p class="eyebrow r">{t(site.about, 'eyebrow')}</p>
+      <p class="words" data-words>{words.map((w) => <span>{w} </span>)}</p>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap">
+      <ul class="stats">
+        {stats.map((s, i) => <li class="r" style={`--d:${i * 0.06}s`}><b data-count={s.value}>{s.value}</b><span>{t(s, 'label')}</span></li>)}
+      </ul>
+      <div class="values">
+        {values.map((v, i) => (
+          <article class="value r" style={`--d:${i * 0.07}s`}>
+            <span class="v-ico"><Icon name={vIcons[i] || 'smile'} size={26} sw={1.4} /></span>
+            <h3>{t(v, 'title')}</h3>
+            <p>{t(v, 'text')}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="svc-sec" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow r">{L.servicesEyebrow}</p>
+          <h2 class="h-lg split">{L.servicesTitle.split('\n').map((l) => <span class="ln"><span>{l}</span></span>)}</h2>
+        </div>
+        <p class="lead r">{L.servicesLead}</p>
+      </div>
+      <ol class="svc-list" data-svc-list>
+        {c.services.map((s, i) => (
+          <li class="r" style={`--d:${(i % 5) * 0.04}s`}>
+            <a href={href('services') + '#' + s.key} data-img={s.img}>
+              <span class="n">{c.pad2(i)}</span>
+              <span class="s-ico"><Icon name={s.key} size={30} sw={1.3} /></span>
+              <span class="s-txt"><b>{s.title}</b><small>{s.desc}</small></span>
+              {s.img && <img class="s-thumb" src={s.img} alt="" loading="lazy" decoding="async" />}
+              <span class="s-go"><Icon name="arrow" size={18} sw={1.8} class="flip" /></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <div class="svc-float" aria-hidden="true"><img alt="" /></div>
+    </div>
+  </section>
+
+  <section class="fear dark">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow r">{L.fearEyebrow}</p>
+          <h2 class="h-lg split chrome-text">{L.fearTitle.split('\n').map((l) => <span class="ln"><span>{l}</span></span>)}</h2>
+        </div>
+        <p class="lead r">{L.fearLead}</p>
+      </div>
+      <div class="fear-grid">
+        {L.fear.map((f, i) => (
+          <article class="fear-card r" style={`--d:${i * 0.08}s`}>
+            <span class="f-ico"><Icon name={['wind', 'moon', 'kids'][i]} size={34} sw={1.2} /></span>
+            <small>0{i + 1}</small>
+            <h3>{f.t}</h3>
+            <p>{f.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow r">{L.teamEyebrow}</p>
+          <h2 class="h-lg split">{L.teamTitle.split('\n').map((l) => <span class="ln"><span>{l}</span></span>)}</h2>
+        </div>
+        <div class="head-side">
+          <p class="lead r">{L.teamLead}</p>
+          <div class="rail-nav r">
+            <button type="button" class="rn prev" aria-label="prev"><Icon name="arrow" size={18} sw={1.8} /></button>
+            <button type="button" class="rn next" aria-label="next"><Icon name="arrow" size={18} sw={1.8} /></button>
+            <a class="btn ghost sm" href={href('doctors')}><span>{L.allDocs}</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="rail" data-rail>
+      <div class="rail-track">
+        {consultants.map((d) => <DoctorCard c={c} d={d} />)}
+      </div>
+    </div>
+  </section>
+
+  {c.cases.length > 0 && (
+    <section class="cases-sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow r">{L.casesEyebrow}</p>
+            <h2 class="h-lg split">{L.casesTitle.split('\n').map((l) => <span class="ln"><span>{l}</span></span>)}</h2>
+          </div>
+          <p class="lead r">{L.casesLead}</p>
+        </div>
+        <div class="cases">{c.cases.map((x) => <Compare c={c} x={x} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {c.reviews.length > 0 && (
+    <section class="reviews">
+      <div class="wrap">
+        <p class="eyebrow r">{L.reviewsEyebrow}</p>
+        <h2 class="h-lg split chrome-dark">{L.reviewsTitle.split('\n').map((l) => <span class="ln"><span>{l}</span></span>)}</h2>
+      </div>
+      <div class="rv-rows">
+        {rows.map((row, ri) => (
+          <div class:list={['rv-row', { rev: ri === 1 }]}>
+            <div class="rv-track">
+              {[0, 1].map((k) => row.map((r) => (
+                <blockquote class="rv" aria-hidden={k === 1 ? 'true' : undefined}>
+                  <span class="stars" aria-label="5/5">★★★★★</span>
+                  <p>{r.text}</p>
+                  <footer>{r.author && <b dir="ltr">{r.author}</b>}{r.doctor && <span>{r.doctor.name}</span>}</footer>
+                </blockquote>
+              )))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {pay.enabled !== 'no' && c.has(t(pay, 'title')) && (
+    <section class="pay">
+      <div class="wrap pay-in r">
+        <div>
+          <h3>{t(pay, 'title')}</h3>
+          <p>{t(pay, 'text')}</p>
+        </div>
+        <div class="pay-badges" aria-label="Tabby · Tamara">
+          <span class="pb tabby">tabby</span>
+          <span class="pb tamara">tamara</span>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="br-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow r">{L.branchesEyebrow}</p>
+          <h2 class="h-lg split">{L.branchesTitle.split('\n').map((l) => <span class="ln"><span>{l}</span></span>)}</h2>
+        </div>
+      </div>
+      <Branches c={c} />
+    </div>
+  </section>
+
+  <Cta c={c} />
+</Base>

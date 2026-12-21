@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Branches from '../Branches.astro';
+import BookingForm from '../BookingForm.astro';
+import Socials from '../Socials.astro';
+import Icon from '../Icon.astro';
+import { ctx } from '../../i18n.js';
+const { lang } = Astro.props;
+const c = ctx(lang, 'contact');
+const { L, site, t } = c;
+const pay = site.pay || {};
+---
+<Base lang={lang} page="contact" title={L.nav.contact} desc={L.pageContactLead}>
+  <PageHero eyebrow={L.branchesEyebrow} title={L.pageContact} lead={L.pageContactLead} />
+  <section class="book-sec" id="book">
+    <div class="wrap book-grid">
+      <div class="book-side r">
+        <p class="eyebrow">{L.unified}</p>
+        {c.phone && <a class="giant" href={c.phoneTel} dir="ltr">{c.phone}</a>}
+        <p class="lead">{L.ctaText}</p>
+        {pay.enabled !== 'no' && c.has(t(pay, 'title')) && (
+          <div class="pay-mini"><Icon name="card" size={22} sw={1.5} /><div><b>{t(pay, 'title')}</b><small>{t(pay, 'text')}</small></div><span class="pb tabby">tabby</span><span class="pb tamara">tamara</span></div>
+        )}
+        <p class="eyebrow follow">{L.follow}</p>
+        <Socials c={c} cls="soc-big" />
+      </div>
+      <div class="book-card r"><BookingForm c={c} /></div>
+    </div>
+  </section>
+  <section class="br-sec tight">
+    <div class="wrap">
+      <Branches c={c} />
+    </div>
+  </section>
+</Base>

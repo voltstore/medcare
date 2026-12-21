@@ -1,0 +1,5522 @@
+# Pages CMS — كل محتوى الموقع في ملف واحد بخانات ثابتة حتى لا يتكسر التصميم
+media:
+  input: public/uploads
+  output: /uploads
+content:
+- name: site
+  label: محتوى الموقع
+  type: file
+  path: src/content/site.json
+  format: json
+  fields:
+  - name: brand
+    label: اسم المنشأة والشعار
+    type: object
+    fields:
+    - name: name_ar
+      label: الاسم الكامل (عربي)
+      type: string
+      options:
+        maxlength: 60
+    - name: name_en
+      label: الاسم الكامل (English)
+      type: string
+      options:
+        maxlength: 75
+    - name: short_ar
+      label: الاسم المختصر (عربي)
+      type: string
+      options:
+        maxlength: 24
+    - name: short_en
+      label: الاسم المختصر (English)
+      type: string
+      options:
+        maxlength: 30
+    - name: tagline_ar
+      label: الشعار النصي (عربي)
+      type: string
+      options:
+        maxlength: 40
+    - name: tagline_en
+      label: الشعار النصي (English)
+      type: string
+      options:
+        maxlength: 50
+    - name: city_ar
+      label: المدينة (عربي)
+      type: string
+      options:
+        maxlength: 24
+    - name: city_en
+      label: المدينة (English)
+      type: string
+      options:
+        maxlength: 30
+    - name: logo
+      label: شعار مخصص (اختياري)
+      type: image
+      options:
+        path: public/uploads
+      description: اتركه فارغاً لاستخدام شعار ميدكير الفضي المرسوم.
+    - name: share_image
+      label: صورة المشاركة في واتساب وتويتر
+      type: image
+      options:
+        path: public/uploads
+  - name: hero
+    label: الواجهة الرئيسية
+    type: object
+    fields:
+    - name: eyebrow_ar
+      label: السطر الصغير (عربي)
+      type: string
+      options:
+        maxlength: 70
+    - name: eyebrow_en
+      label: السطر الصغير (English)
+      type: string
+      options:
+        maxlength: 87
+    - name: title_ar
+      label: العنوان الكبير (عربي)
+      type: text
+      options:
+        maxlength: 40
+      description: سطر جديد = سطر جديد في العنوان.
+    - name: title_en
+      label: العنوان الكبير (English)
+      type: text
+      options:
+        maxlength: 50
+    - name: subtitle_ar
+      label: الوصف (عربي)
+      type: text
+      options:
+        maxlength: 180
+    - name: subtitle_en
+      label: الوصف (English)
+      type: text
+      options:
+        maxlength: 225
+  - name: about
+    label: عن ميدكير
+    type: object
+    fields:
+    - name: eyebrow_ar
+      label: العنوان الصغير (عربي)
+      type: string
+      options:
+        maxlength: 30
+    - name: eyebrow_en
+      label: العنوان الصغير (English)
+      type: string
+      options:
+        maxlength: 37
+    - name: text_ar
+      label: النص (عربي)
+      type: text
+      options:
+        maxlength: 260
+    - name: text_en
+      label: النص (English)
+      type: text
+      options:
+        maxlength: 325
+  - name: stats
+    label: الأرقام (4 خانة)
+    type: object
+    fields:
+    - name: s1
+      label: رقم 1
+      type: object
+      fields:
+      - name: value
+        label: الرقم
+        type: string
+        options:
+          maxlength: 6
+      - name: label_ar
+        label: الوصف (عربي)
+        type: string
+        options:
+          maxlength: 28
+      - name: label_en
+        label: الوصف (English)
+        type: string
+        options:
+          maxlength: 35
+    - name: s2
+      label: رقم 2
+      type: object
+      fields:
+      - name: value
+        label: الرقم
+        type: string
+        options:
+          maxlength: 6
+      - name: label_ar
+        label: الوصف (عربي)
+        type: string
+        options:
+          maxlength: 28
+      - name: label_en
+        label: الوصف (English)
+        type: string
+        options:
+          maxlength: 35
+    - name: s3
+      label: رقم 3
+      type: object
+      fields:
+      - name: value
+        label: الرقم
+        type: string
+        options:
+          maxlength: 6
+      - name: label_ar
+        label: الوصف (عربي)
+        type: string
+        options:
+          maxlength: 28
+      - name: label_en
+        label: الوصف (English)
+        type: string
+        options:
+          maxlength: 35
+    - name: s4
+      label: رقم 4
+      type: object
+      fields:
+      - name: value
+        label: الرقم
+        type: string
+        options:
+          maxlength: 6
+      - name: label_ar
+        label: الوصف (عربي)
+        type: string
+        options:
+          maxlength: 28
+      - name: label_en
+        label: الوصف (English)
+        type: string
+        options:
+          maxlength: 35
+  - name: values
+    label: لماذا ميدكير (4 خانة)
+    type: object
+    fields:
+    - name: v1
+      label: ميزة 1
+      type: object
+      fields:
+      - name: title_ar
+        label: العنوان (عربي)
+        type: string
+        options:
+          maxlength: 30
+      - name: title_en
+        label: العنوان (English)
+        type: string
+        options:
+          maxlength: 37
+      - name: text_ar
+        label: النص (عربي)
+        type: text
+        options:
+          maxlength: 130
+      - name: text_en
+        label: النص (English)
+        type: text
+        options:
+          maxlength: 162
+    - name: v2
+      label: ميزة 2
+      type: object
+      fields:
+      - name: title_ar
+        label: العنوان (عربي)
+        type: string
+        options:
+          maxlength: 30
+      - name: title_en
+        label: العنوان (English)
+        type: string
+        options:
+          maxlength: 37
+      - name: text_ar
+        label: النص (عربي)
+        type: text
+        options:
+          maxlength: 130
+      - name: text_en
+        label: النص (English)
+        type: text
+        options:
+          maxlength: 162
+    - name: v3
+      label: ميزة 3
+      type: object
+      fields:
+      - name: title_ar
+        label: العنوان (عربي)
+        type: string
+        options:
+          maxlength: 30
+      - name: title_en
+        label: العنوان (English)
+        type: string
+        options:
+          maxlength: 37
+      - name: text_ar
+        label: النص (عربي)
+        type: text
+        options:
+          maxlength: 130
+      - name: text_en
+        label: النص (English)
+        type: text
+        options:
+          maxlength: 162
+    - name: v4
+      label: ميزة 4
+      type: object
+      fields:
+      - name: title_ar
+        label: العنوان (عربي)
+        type: string
+        options:
+          maxlength: 30
+      - name: title_en
+        label: العنوان (English)
+        type: string
+        options:
+          maxlength: 37
+      - name: text_ar
+        label: النص (عربي)
+        type: text
+        options:
+          maxlength: 130
+      - name: text_en
+        label: النص (English)
+        type: text
+        options:
+          maxlength: 162
+  - name: services
+    label: الخدمات (12 خانة)
+    type: object
+    fields:
+    - name: sv1
+      label: خدمة 1
+      type: object
+      fields:
+      - name: key
+        label: الأيقونة والتخصص
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - ga
+          - implant
+          - prost
+          - gum
+          - white
+          - jaw
+          - general
+      - name: title_ar
+        label: اسم الخدمة (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: title_en
+        label: اسم الخدمة (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: desc_ar
+        label: الوصف (عربي)
+        type: text
+        options:
+          maxlength: 220
+      - name: desc_en
+        label: الوصف (English)
+        type: text
+        options:
+          maxlength: 275
+      - name: list_ar
+        label: ما تشمله (عربي)
+        type: text
+        options:
+          maxlength: 400
+        description: بند في كل سطر.
+      - name: list_en
+        label: ما تشمله (English)
+        type: text
+        options:
+          maxlength: 500
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/services
+    - name: sv2
+      label: خدمة 2
+      type: object
+      fields:
+      - name: key
+        label: الأيقونة والتخصص
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - ga
+          - implant
+          - prost
+          - gum
+          - white
+          - jaw
+          - general
+      - name: title_ar
+        label: اسم الخدمة (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: title_en
+        label: اسم الخدمة (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: desc_ar
+        label: الوصف (عربي)
+        type: text
+        options:
+          maxlength: 220
+      - name: desc_en
+        label: الوصف (English)
+        type: text
+        options:
+          maxlength: 275
+      - name: list_ar
+        label: ما تشمله (عربي)
+        type: text
+        options:
+          maxlength: 400
+        description: بند في كل سطر.
+      - name: list_en
+        label: ما تشمله (English)
+        type: text
+        options:
+          maxlength: 500
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/services
+    - name: sv3
+      label: خدمة 3
+      type: object
+      fields:
+      - name: key
+        label: الأيقونة والتخصص
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - ga
+          - implant
+          - prost
+          - gum
+          - white
+          - jaw
+          - general
+      - name: title_ar
+        label: اسم الخدمة (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: title_en
+        label: اسم الخدمة (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: desc_ar
+        label: الوصف (عربي)
+        type: text
+        options:
+          maxlength: 220
+      - name: desc_en
+        label: الوصف (English)
+        type: text
+        options:
+          maxlength: 275
+      - name: list_ar
+        label: ما تشمله (عربي)
+        type: text
+        options:
+          maxlength: 400
+        description: بند في كل سطر.
+      - name: list_en
+        label: ما تشمله (English)
+        type: text
+        options:
+          maxlength: 500
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/services
+    - name: sv4
+      label: خدمة 4
+      type: object
+      fields:
+      - name: key
+        label: الأيقونة والتخصص
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - ga
+          - implant
+          - prost
+          - gum
+          - white
+          - jaw
+          - general
+      - name: title_ar
+        label: اسم الخدمة (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: title_en
+        label: اسم الخدمة (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: desc_ar
+        label: الوصف (عربي)
+        type: text
+        options:
+          maxlength: 220
+      - name: desc_en
+        label: الوصف (English)
+        type: text
+        options:
+          maxlength: 275
+      - name: list_ar
+        label: ما تشمله (عربي)
+        type: text
+        options:
+          maxlength: 400
+        description: بند في كل سطر.
+      - name: list_en
+        label: ما تشمله (English)
+        type: text
+        options:
+          maxlength: 500
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/services
+    - name: sv5
+      label: خدمة 5
+      type: object
+      fields:
+      - name: key
+        label: الأيقونة والتخصص
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - ga
+          - implant
+          - prost
+          - gum
+          - white
+          - jaw
+          - general
+      - name: title_ar
+        label: اسم الخدمة (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: title_en
+        label: اسم الخدمة (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: desc_ar
+        label: الوصف (عربي)
+        type: text
+        options:
+          maxlength: 220
+      - name: desc_en
+        label: الوصف (English)
+        type: text
+        options:
+          maxlength: 275
+      - name: list_ar
+        label: ما تشمله (عربي)
+        type: text
+        options:
+          maxlength: 400
+        description: بند في كل سطر.
+      - name: list_en
+        label: ما تشمله (English)
+        type: text
+        options:
+          maxlength: 500
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/services
+    - name: sv6
+      label: خدمة 6
+      type: object
+      fields:
+      - name: key
+        label: الأيقونة والتخصص
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - ga
+          - implant
+          - prost
+          - gum
+          - white
+          - jaw
+          - general
+      - name: title_ar
+        label: اسم الخدمة (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: title_en
+        label: اسم الخدمة (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: desc_ar
+        label: الوصف (عربي)
+        type: text
+        options:
+          maxlength: 220
+      - name: desc_en
+        label: الوصف (English)
+        type: text
+        options:
+          maxlength: 275
+      - name: list_ar
+        label: ما تشمله (عربي)
+        type: text
+        options:
+          maxlength: 400
+        description: بند في كل سطر.
+      - name: list_en
+        label: ما تشمله (English)
+        type: text
+        options:
+          maxlength: 500
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/services
+    - name: sv7
+      label: خدمة 7
+      type: object
+      fields:
+      - name: key
+        label: الأيقونة والتخصص
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - ga
+          - implant
+          - prost
+          - gum
+          - white
+          - jaw
+          - general
+      - name: title_ar
+        label: اسم الخدمة (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: title_en
+        label: اسم الخدمة (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: desc_ar
+        label: الوصف (عربي)
+        type: text
+        options:
+          maxlength: 220
+      - name: desc_en
+        label: الوصف (English)
+        type: text
+        options:
+          maxlength: 275
+      - name: list_ar
+        label: ما تشمله (عربي)
+        type: text
+        options:
+          maxlength: 400
+        description: بند في كل سطر.
+      - name: list_en
+        label: ما تشمله (English)
+        type: text
+        options:
+          maxlength: 500
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/services
+    - name: sv8
+      label: خدمة 8
+      type: object
+      fields:
+      - name: key
+        label: الأيقونة والتخصص
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - ga
+          - implant
+          - prost
+          - gum
+          - white
+          - jaw
+          - general
+      - name: title_ar
+        label: اسم الخدمة (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: title_en
+        label: اسم الخدمة (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: desc_ar
+        label: الوصف (عربي)
+        type: text
+        options:
+          maxlength: 220
+      - name: desc_en
+        label: الوصف (English)
+        type: text
+        options:
+          maxlength: 275
+      - name: list_ar
+        label: ما تشمله (عربي)
+        type: text
+        options:
+          maxlength: 400
+        description: بند في كل سطر.
+      - name: list_en
+        label: ما تشمله (English)
+        type: text
+        options:
+          maxlength: 500
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/services
+    - name: sv9
+      label: خدمة 9
+      type: object
+      fields:
+      - name: key
+        label: الأيقونة والتخصص
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - ga
+          - implant
+          - prost
+          - gum
+          - white
+          - jaw
+          - general
+      - name: title_ar
+        label: اسم الخدمة (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: title_en
+        label: اسم الخدمة (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: desc_ar
+        label: الوصف (عربي)
+        type: text
+        options:
+          maxlength: 220
+      - name: desc_en
+        label: الوصف (English)
+        type: text
+        options:
+          maxlength: 275
+      - name: list_ar
+        label: ما تشمله (عربي)
+        type: text
+        options:
+          maxlength: 400
+        description: بند في كل سطر.
+      - name: list_en
+        label: ما تشمله (English)
+        type: text
+        options:
+          maxlength: 500
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/services
+    - name: sv10
+      label: خدمة 10
+      type: object
+      fields:
+      - name: key
+        label: الأيقونة والتخصص
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - ga
+          - implant
+          - prost
+          - gum
+          - white
+          - jaw
+          - general
+      - name: title_ar
+        label: اسم الخدمة (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: title_en
+        label: اسم الخدمة (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: desc_ar
+        label: الوصف (عربي)
+        type: text
+        options:
+          maxlength: 220
+      - name: desc_en
+        label: الوصف (English)
+        type: text
+        options:
+          maxlength: 275
+      - name: list_ar
+        label: ما تشمله (عربي)
+        type: text
+        options:
+          maxlength: 400
+        description: بند في كل سطر.
+      - name: list_en
+        label: ما تشمله (English)
+        type: text
+        options:
+          maxlength: 500
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/services
+    - name: sv11
+      label: خدمة 11
+      type: object
+      fields:
+      - name: key
+        label: الأيقونة والتخصص
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - ga
+          - implant
+          - prost
+          - gum
+          - white
+          - jaw
+          - general
+      - name: title_ar
+        label: اسم الخدمة (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: title_en
+        label: اسم الخدمة (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: desc_ar
+        label: الوصف (عربي)
+        type: text
+        options:
+          maxlength: 220
+      - name: desc_en
+        label: الوصف (English)
+        type: text
+        options:
+          maxlength: 275
+      - name: list_ar
+        label: ما تشمله (عربي)
+        type: text
+        options:
+          maxlength: 400
+        description: بند في كل سطر.
+      - name: list_en
+        label: ما تشمله (English)
+        type: text
+        options:
+          maxlength: 500
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/services
+    - name: sv12
+      label: خدمة 12
+      type: object
+      fields:
+      - name: key
+        label: الأيقونة والتخصص
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - ga
+          - implant
+          - prost
+          - gum
+          - white
+          - jaw
+          - general
+      - name: title_ar
+        label: اسم الخدمة (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: title_en
+        label: اسم الخدمة (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: desc_ar
+        label: الوصف (عربي)
+        type: text
+        options:
+          maxlength: 220
+      - name: desc_en
+        label: الوصف (English)
+        type: text
+        options:
+          maxlength: 275
+      - name: list_ar
+        label: ما تشمله (عربي)
+        type: text
+        options:
+          maxlength: 400
+        description: بند في كل سطر.
+      - name: list_en
+        label: ما تشمله (English)
+        type: text
+        options:
+          maxlength: 500
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/services
+    description: الخدمة بلا اسم لا تظهر.
+  - name: doctors
+    label: الأطباء (30 خانة)
+    type: object
+    fields:
+    - name: dr1
+      label: الطبيب 1
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr2
+      label: الطبيب 2
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr3
+      label: الطبيب 3
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr4
+      label: الطبيب 4
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr5
+      label: الطبيب 5
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr6
+      label: الطبيب 6
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr7
+      label: الطبيب 7
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr8
+      label: الطبيب 8
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr9
+      label: الطبيب 9
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr10
+      label: الطبيب 10
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr11
+      label: الطبيب 11
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr12
+      label: الطبيب 12
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr13
+      label: الطبيب 13
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr14
+      label: الطبيب 14
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr15
+      label: الطبيب 15
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr16
+      label: الطبيب 16
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr17
+      label: الطبيب 17
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr18
+      label: الطبيب 18
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr19
+      label: الطبيب 19
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr20
+      label: الطبيب 20
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr21
+      label: الطبيب 21
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr22
+      label: الطبيب 22
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr23
+      label: الطبيب 23
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr24
+      label: الطبيب 24
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr25
+      label: الطبيب 25
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr26
+      label: الطبيب 26
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr27
+      label: الطبيب 27
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr28
+      label: الطبيب 28
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr29
+      label: الطبيب 29
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    - name: dr30
+      label: الطبيب 30
+      type: object
+      fields:
+      - name: name_ar
+        label: الاسم (عربي)
+        type: string
+        options:
+          maxlength: 40
+      - name: name_en
+        label: الاسم (English)
+        type: string
+        options:
+          maxlength: 50
+      - name: title_ar
+        label: المسمى (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: title_en
+        label: المسمى (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: rank
+        label: الدرجة
+        type: select
+        options:
+          values:
+          - consultant
+          - registrar
+          - specialist
+          - general
+      - name: spec
+        label: التخصص (للفلتر)
+        type: select
+        options:
+          values:
+          - endo
+          - ortho
+          - kids
+          - prost
+          - gum
+          - general
+      - name: branch
+        label: الفرع
+        type: select
+        options:
+          values:
+          - b1
+          - b2
+          - both
+      - name: days_ar
+        label: مواعيد التواجد (عربي)
+        type: string
+        options:
+          maxlength: 90
+      - name: days_en
+        label: مواعيد التواجد (English)
+        type: string
+        options:
+          maxlength: 112
+      - name: quals_ar
+        label: المؤهلات (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: مؤهل في كل سطر.
+      - name: quals_en
+        label: المؤهلات (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: exp_ar
+        label: مجال الخبرة (عربي)
+        type: text
+        options:
+          maxlength: 600
+        description: بند في كل سطر.
+      - name: exp_en
+        label: مجال الخبرة (English)
+        type: text
+        options:
+          maxlength: 750
+      - name: image
+        label: الصورة
+        type: image
+        options:
+          path: public/uploads/doctors
+        description: الطبيب بلا صورة يظهر بالحروف الأولى من اسمه بتصميم أنيق.
+      - name: gender
+        label: الجنس
+        type: select
+        options:
+          values:
+          - m
+          - f
+    description: الاستشاريون يظهرون أولاً تلقائياً. الطبيب بلا اسم لا يظهر.
+  - name: reviews
+    label: آراء المراجعين (16 خانة)
+    type: object
+    fields:
+    - name: r1
+      label: رأي 1
+      type: object
+      fields:
+      - name: doctor
+        label: الطبيب
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: text_ar
+        label: الرأي (عربي)
+        type: text
+        options:
+          maxlength: 260
+      - name: text_en
+        label: الرأي (English)
+        type: text
+        options:
+          maxlength: 325
+      - name: author
+        label: الاسم أو الحروف الأولى
+        type: string
+        options:
+          maxlength: 20
+    - name: r2
+      label: رأي 2
+      type: object
+      fields:
+      - name: doctor
+        label: الطبيب
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: text_ar
+        label: الرأي (عربي)
+        type: text
+        options:
+          maxlength: 260
+      - name: text_en
+        label: الرأي (English)
+        type: text
+        options:
+          maxlength: 325
+      - name: author
+        label: الاسم أو الحروف الأولى
+        type: string
+        options:
+          maxlength: 20
+    - name: r3
+      label: رأي 3
+      type: object
+      fields:
+      - name: doctor
+        label: الطبيب
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: text_ar
+        label: الرأي (عربي)
+        type: text
+        options:
+          maxlength: 260
+      - name: text_en
+        label: الرأي (English)
+        type: text
+        options:
+          maxlength: 325
+      - name: author
+        label: الاسم أو الحروف الأولى
+        type: string
+        options:
+          maxlength: 20
+    - name: r4
+      label: رأي 4
+      type: object
+      fields:
+      - name: doctor
+        label: الطبيب
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: text_ar
+        label: الرأي (عربي)
+        type: text
+        options:
+          maxlength: 260
+      - name: text_en
+        label: الرأي (English)
+        type: text
+        options:
+          maxlength: 325
+      - name: author
+        label: الاسم أو الحروف الأولى
+        type: string
+        options:
+          maxlength: 20
+    - name: r5
+      label: رأي 5
+      type: object
+      fields:
+      - name: doctor
+        label: الطبيب
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: text_ar
+        label: الرأي (عربي)
+        type: text
+        options:
+          maxlength: 260
+      - name: text_en
+        label: الرأي (English)
+        type: text
+        options:
+          maxlength: 325
+      - name: author
+        label: الاسم أو الحروف الأولى
+        type: string
+        options:
+          maxlength: 20
+    - name: r6
+      label: رأي 6
+      type: object
+      fields:
+      - name: doctor
+        label: الطبيب
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: text_ar
+        label: الرأي (عربي)
+        type: text
+        options:
+          maxlength: 260
+      - name: text_en
+        label: الرأي (English)
+        type: text
+        options:
+          maxlength: 325
+      - name: author
+        label: الاسم أو الحروف الأولى
+        type: string
+        options:
+          maxlength: 20
+    - name: r7
+      label: رأي 7
+      type: object
+      fields:
+      - name: doctor
+        label: الطبيب
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: text_ar
+        label: الرأي (عربي)
+        type: text
+        options:
+          maxlength: 260
+      - name: text_en
+        label: الرأي (English)
+        type: text
+        options:
+          maxlength: 325
+      - name: author
+        label: الاسم أو الحروف الأولى
+        type: string
+        options:
+          maxlength: 20
+    - name: r8
+      label: رأي 8
+      type: object
+      fields:
+      - name: doctor
+        label: الطبيب
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: text_ar
+        label: الرأي (عربي)
+        type: text
+        options:
+          maxlength: 260
+      - name: text_en
+        label: الرأي (English)
+        type: text
+        options:
+          maxlength: 325
+      - name: author
+        label: الاسم أو الحروف الأولى
+        type: string
+        options:
+          maxlength: 20
+    - name: r9
+      label: رأي 9
+      type: object
+      fields:
+      - name: doctor
+        label: الطبيب
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: text_ar
+        label: الرأي (عربي)
+        type: text
+        options:
+          maxlength: 260
+      - name: text_en
+        label: الرأي (English)
+        type: text
+        options:
+          maxlength: 325
+      - name: author
+        label: الاسم أو الحروف الأولى
+        type: string
+        options:
+          maxlength: 20
+    - name: r10
+      label: رأي 10
+      type: object
+      fields:
+      - name: doctor
+        label: الطبيب
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: text_ar
+        label: الرأي (عربي)
+        type: text
+        options:
+          maxlength: 260
+      - name: text_en
+        label: الرأي (English)
+        type: text
+        options:
+          maxlength: 325
+      - name: author
+        label: الاسم أو الحروف الأولى
+        type: string
+        options:
+          maxlength: 20
+    - name: r11
+      label: رأي 11
+      type: object
+      fields:
+      - name: doctor
+        label: الطبيب
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: text_ar
+        label: الرأي (عربي)
+        type: text
+        options:
+          maxlength: 260
+      - name: text_en
+        label: الرأي (English)
+        type: text
+        options:
+          maxlength: 325
+      - name: author
+        label: الاسم أو الحروف الأولى
+        type: string
+        options:
+          maxlength: 20
+    - name: r12
+      label: رأي 12
+      type: object
+      fields:
+      - name: doctor
+        label: الطبيب
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: text_ar
+        label: الرأي (عربي)
+        type: text
+        options:
+          maxlength: 260
+      - name: text_en
+        label: الرأي (English)
+        type: text
+        options:
+          maxlength: 325
+      - name: author
+        label: الاسم أو الحروف الأولى
+        type: string
+        options:
+          maxlength: 20
+    - name: r13
+      label: رأي 13
+      type: object
+      fields:
+      - name: doctor
+        label: الطبيب
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: text_ar
+        label: الرأي (عربي)
+        type: text
+        options:
+          maxlength: 260
+      - name: text_en
+        label: الرأي (English)
+        type: text
+        options:
+          maxlength: 325
+      - name: author
+        label: الاسم أو الحروف الأولى
+        type: string
+        options:
+          maxlength: 20
+    - name: r14
+      label: رأي 14
+      type: object
+      fields:
+      - name: doctor
+        label: الطبيب
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: text_ar
+        label: الرأي (عربي)
+        type: text
+        options:
+          maxlength: 260
+      - name: text_en
+        label: الرأي (English)
+        type: text
+        options:
+          maxlength: 325
+      - name: author
+        label: الاسم أو الحروف الأولى
+        type: string
+        options:
+          maxlength: 20
+    - name: r15
+      label: رأي 15
+      type: object
+      fields:
+      - name: doctor
+        label: الطبيب
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: text_ar
+        label: الرأي (عربي)
+        type: text
+        options:
+          maxlength: 260
+      - name: text_en
+        label: الرأي (English)
+        type: text
+        options:
+          maxlength: 325
+      - name: author
+        label: الاسم أو الحروف الأولى
+        type: string
+        options:
+          maxlength: 20
+    - name: r16
+      label: رأي 16
+      type: object
+      fields:
+      - name: doctor
+        label: الطبيب
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: text_ar
+        label: الرأي (عربي)
+        type: text
+        options:
+          maxlength: 260
+      - name: text_en
+        label: الرأي (English)
+        type: text
+        options:
+          maxlength: 325
+      - name: author
+        label: الاسم أو الحروف الأولى
+        type: string
+        options:
+          maxlength: 20
+  - name: cases
+    label: حالات قبل وبعد (10 خانة)
+    type: object
+    fields:
+    - name: c1
+      label: حالة 1
+      type: object
+      fields:
+      - name: title_ar
+        label: العنوان (عربي)
+        type: string
+        options:
+          maxlength: 70
+      - name: title_en
+        label: العنوان (English)
+        type: string
+        options:
+          maxlength: 87
+      - name: doctor
+        label: الطبيب المعالج
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: before
+        label: صورة قبل
+        type: image
+        options:
+          path: public/uploads/cases
+      - name: after
+        label: صورة بعد
+        type: image
+        options:
+          path: public/uploads/cases
+    - name: c2
+      label: حالة 2
+      type: object
+      fields:
+      - name: title_ar
+        label: العنوان (عربي)
+        type: string
+        options:
+          maxlength: 70
+      - name: title_en
+        label: العنوان (English)
+        type: string
+        options:
+          maxlength: 87
+      - name: doctor
+        label: الطبيب المعالج
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: before
+        label: صورة قبل
+        type: image
+        options:
+          path: public/uploads/cases
+      - name: after
+        label: صورة بعد
+        type: image
+        options:
+          path: public/uploads/cases
+    - name: c3
+      label: حالة 3
+      type: object
+      fields:
+      - name: title_ar
+        label: العنوان (عربي)
+        type: string
+        options:
+          maxlength: 70
+      - name: title_en
+        label: العنوان (English)
+        type: string
+        options:
+          maxlength: 87
+      - name: doctor
+        label: الطبيب المعالج
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: before
+        label: صورة قبل
+        type: image
+        options:
+          path: public/uploads/cases
+      - name: after
+        label: صورة بعد
+        type: image
+        options:
+          path: public/uploads/cases
+    - name: c4
+      label: حالة 4
+      type: object
+      fields:
+      - name: title_ar
+        label: العنوان (عربي)
+        type: string
+        options:
+          maxlength: 70
+      - name: title_en
+        label: العنوان (English)
+        type: string
+        options:
+          maxlength: 87
+      - name: doctor
+        label: الطبيب المعالج
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: before
+        label: صورة قبل
+        type: image
+        options:
+          path: public/uploads/cases
+      - name: after
+        label: صورة بعد
+        type: image
+        options:
+          path: public/uploads/cases
+    - name: c5
+      label: حالة 5
+      type: object
+      fields:
+      - name: title_ar
+        label: العنوان (عربي)
+        type: string
+        options:
+          maxlength: 70
+      - name: title_en
+        label: العنوان (English)
+        type: string
+        options:
+          maxlength: 87
+      - name: doctor
+        label: الطبيب المعالج
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: before
+        label: صورة قبل
+        type: image
+        options:
+          path: public/uploads/cases
+      - name: after
+        label: صورة بعد
+        type: image
+        options:
+          path: public/uploads/cases
+    - name: c6
+      label: حالة 6
+      type: object
+      fields:
+      - name: title_ar
+        label: العنوان (عربي)
+        type: string
+        options:
+          maxlength: 70
+      - name: title_en
+        label: العنوان (English)
+        type: string
+        options:
+          maxlength: 87
+      - name: doctor
+        label: الطبيب المعالج
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: before
+        label: صورة قبل
+        type: image
+        options:
+          path: public/uploads/cases
+      - name: after
+        label: صورة بعد
+        type: image
+        options:
+          path: public/uploads/cases
+    - name: c7
+      label: حالة 7
+      type: object
+      fields:
+      - name: title_ar
+        label: العنوان (عربي)
+        type: string
+        options:
+          maxlength: 70
+      - name: title_en
+        label: العنوان (English)
+        type: string
+        options:
+          maxlength: 87
+      - name: doctor
+        label: الطبيب المعالج
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: before
+        label: صورة قبل
+        type: image
+        options:
+          path: public/uploads/cases
+      - name: after
+        label: صورة بعد
+        type: image
+        options:
+          path: public/uploads/cases
+    - name: c8
+      label: حالة 8
+      type: object
+      fields:
+      - name: title_ar
+        label: العنوان (عربي)
+        type: string
+        options:
+          maxlength: 70
+      - name: title_en
+        label: العنوان (English)
+        type: string
+        options:
+          maxlength: 87
+      - name: doctor
+        label: الطبيب المعالج
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: before
+        label: صورة قبل
+        type: image
+        options:
+          path: public/uploads/cases
+      - name: after
+        label: صورة بعد
+        type: image
+        options:
+          path: public/uploads/cases
+    - name: c9
+      label: حالة 9
+      type: object
+      fields:
+      - name: title_ar
+        label: العنوان (عربي)
+        type: string
+        options:
+          maxlength: 70
+      - name: title_en
+        label: العنوان (English)
+        type: string
+        options:
+          maxlength: 87
+      - name: doctor
+        label: الطبيب المعالج
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: before
+        label: صورة قبل
+        type: image
+        options:
+          path: public/uploads/cases
+      - name: after
+        label: صورة بعد
+        type: image
+        options:
+          path: public/uploads/cases
+    - name: c10
+      label: حالة 10
+      type: object
+      fields:
+      - name: title_ar
+        label: العنوان (عربي)
+        type: string
+        options:
+          maxlength: 70
+      - name: title_en
+        label: العنوان (English)
+        type: string
+        options:
+          maxlength: 87
+      - name: doctor
+        label: الطبيب المعالج
+        type: select
+        options:
+          values:
+          - dr1
+          - dr2
+          - dr3
+          - dr4
+          - dr5
+          - dr6
+          - dr7
+          - dr8
+          - dr9
+          - dr10
+          - dr11
+          - dr12
+          - dr13
+          - dr14
+          - dr15
+          - dr16
+          - dr17
+          - dr18
+          - dr19
+          - dr20
+          - dr21
+          - dr22
+          - dr23
+          - dr24
+          - dr25
+          - dr26
+          - dr27
+          - dr28
+          - dr29
+          - dr30
+      - name: before
+        label: صورة قبل
+        type: image
+        options:
+          path: public/uploads/cases
+      - name: after
+        label: صورة بعد
+        type: image
+        options:
+          path: public/uploads/cases
+    description: الحالة تظهر عندما تكتمل صورتا قبل وبعد.
+  - name: branches
+    label: الفروع
+    type: object
+    fields:
+    - name: b1
+      label: الفرع 1
+      type: object
+      fields:
+      - name: name_ar
+        label: اسم الفرع (عربي)
+        type: string
+        options:
+          maxlength: 30
+      - name: name_en
+        label: اسم الفرع (English)
+        type: string
+        options:
+          maxlength: 37
+      - name: address_ar
+        label: العنوان (عربي)
+        type: string
+        options:
+          maxlength: 80
+      - name: address_en
+        label: العنوان (English)
+        type: string
+        options:
+          maxlength: 100
+      - name: hours_ar
+        label: أوقات العمل (عربي)
+        type: text
+        options:
+          maxlength: 200
+        description: 'كل سطر: الأيام | الوقت'
+      - name: hours_en
+        label: أوقات العمل (English)
+        type: text
+        options:
+          maxlength: 250
+      - name: map_link
+        label: رابط الخريطة
+        type: string
+      - name: phone
+        label: الهاتف
+        type: string
+        options:
+          maxlength: 16
+      - name: whatsapp
+        label: واتساب الفرع (اختياري)
+        type: string
+        options:
+          maxlength: 16
+      - name: image
+        label: رسم المبنى
+        type: image
+        options:
+          path: public/uploads/branches
+    - name: b2
+      label: الفرع 2
+      type: object
+      fields:
+      - name: name_ar
+        label: اسم الفرع (عربي)
+        type: string
+        options:
+          maxlength: 30
+      - name: name_en
+        label: اسم الفرع (English)
+        type: string
+        options:
+          maxlength: 37
+      - name: address_ar
+        label: العنوان (عربي)
+        type: string
+        options:
+          maxlength: 80
+      - name: address_en
+        label: العنوان (English)
+        type: string
+        options:
+          maxlength: 100
+      - name: hours_ar
+        label: أوقات العمل (عربي)
+        type: text
+        options:
+          maxlength: 200
+        description: 'كل سطر: الأيام | الوقت'
+      - name: hours_en
+        label: أوقات العمل (English)
+        type: text
+        options:
+          maxlength: 250
+      - name: map_link
+        label: رابط الخريطة
+        type: string
+      - name: phone
+        label: الهاتف
+        type: string
+        options:
+          maxlength: 16
+      - name: whatsapp
+        label: واتساب الفرع (اختياري)
+        type: string
+        options:
+          maxlength: 16
+      - name: image
+        label: رسم المبنى
+        type: image
+        options:
+          path: public/uploads/branches
+  - name: contact
+    label: التواصل والحجز
+    type: object
+    fields:
+    - name: phone
+      label: الرقم الموحد
+      type: string
+      options:
+        maxlength: 16
+    - name: whatsapp
+      label: رقم واتساب الحجز
+      type: string
+      options:
+        maxlength: 16
+      description: عند إضافته يعمل نموذج الحجز وأزرار الحجز عبر واتساب تلقائياً. اتركه فارغاً ليكون الحجز بالاتصال.
+    - name: email
+      label: البريد
+      type: string
+    - name: instagram
+      label: انستقرام
+      type: string
+    - name: x
+      label: إكس (تويتر)
+      type: string
+    - name: tiktok
+      label: تيك توك
+      type: string
+    - name: snapchat
+      label: سناب شات
+      type: string
+    - name: maps_reviews
+      label: رابط تقييمات قوقل (اختياري)
+      type: string
+  - name: pay
+    label: التقسيط (تابي وتمارا)
+    type: object
+    fields:
+    - name: enabled
+      label: إظهار القسم
+      type: select
+      options:
+        values:
+        - 'yes'
+        - 'no'
+    - name: title_ar
+      label: العنوان (عربي)
+      type: string
+      options:
+        maxlength: 40
+    - name: title_en
+      label: العنوان (English)
+      type: string
+      options:
+        maxlength: 50
+    - name: text_ar
+      label: النص (عربي)
+      type: text
+      options:
+        maxlength: 140
+    - name: text_en
+      label: النص (English)
+      type: text
+      options:
+        maxlength: 175

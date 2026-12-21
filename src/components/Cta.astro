@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+const { c } = Astro.props;
+const { L } = c;
+---
+<section class="cta">
+  <div class="wrap">
+    <h2 class="h-xl split chrome-text">{L.ctaTitle.split('\n').map((l) => <span class="ln"><span>{l}</span></span>)}</h2>
+    <p class="lead r">{L.ctaText}</p>
+    <div class="cta-actions r">
+      <a class="btn light" href={c.href('contact') + '#book'}><span>{L.book}</span><Icon name="arrow" size={16} sw={2} class="flip" /></a>
+      {c.phone && <a class="btn ghost light-ghost" href={c.phoneTel}><Icon name="phone" size={16} sw={1.8} /><span dir="ltr">{c.phone}</span></a>}
+    </div>
+  </div>
+</section>
