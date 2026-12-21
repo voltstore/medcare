@@ -1,6 +1,6 @@
 # لوحة تحكم ميدكير (Medcare)
 
-موقع مستقل لإدارة محتوى الموقع: النصوص، والصور، والكتالوجات، والشهادات، والأرقام، والبريد، والروابط، وحسابات التواصل.
+موقع مستقل لإدارة محتوى الموقع: النصوص، والصور، والأطباء، والخدمات، والحالات، والأرقام، والبريد، والروابط، وحسابات التواصل.
 يعمل على **Cloudflare Workers** (مجاني)، ويحفظ التعديلات مباشرة في مستودع GitHub، ثم يعيد GitHub Actions بناء الموقع تلقائياً خلال دقيقتين تقريباً.
 
 - الدخول المبدئي: الرمز **333**.
@@ -11,25 +11,25 @@
 ## التشغيل لأول مرة (من لوحة Cloudflare بدون برمجة)
 
 1. **مفتاح GitHub**: GitHub ← Settings ← Developer settings ← Fine-grained tokens ← Generate.
-   - Repository access: **Only select repositories** ← `OWNER/REPO`.
+   - Repository access: **Only select repositories** ← `voltstore/medcare`.
    - Permissions: **Contents: Read and write**، و**Actions: Read** (لإظهار حالة النشر).
-2. **Cloudflare**: Workers & Pages ← Create ← Worker ← سمّه `iq-admin` ← Deploy ← Edit code.
+2. **Cloudflare**: Workers & Pages ← Create ← Worker ← سمّه `medcare-admin` ← Deploy ← Edit code.
    احذف الكود الموجود، والصق محتوى `admin/dist/worker.js` كاملاً ← Deploy.
-3. **مخزن KV**: Storage & Databases ← KV ← Create ← `iq-admin`.
+3. **مخزن KV**: Storage & Databases ← KV ← Create ← `medcare-admin`.
    ثم Worker ← Settings ← Bindings ← Add ← KV namespace: الاسم `ADMIN_KV` واختر المخزن.
 4. **المتغيرات**: Worker ← Settings ← Variables and Secrets:
    | الاسم | النوع | القيمة |
    |---|---|---|
    | `GITHUB_TOKEN` | Secret | المفتاح من الخطوة 1 |
    | `SESSION_SECRET` | Secret | نص عشوائي طويل (40 حرفاً أو أكثر) |
-   | `REPO` | Text | `OWNER/REPO` |
+   | `REPO` | Text | `voltstore/medcare` |
    | `BRANCH` | Text | `main` |
-   | `SITE_URL` | Text | `https://OWNER.github.io/REPO/` |
+   | `SITE_URL` | Text | `https://voltstore.github.io/medcare/` |
    | `DEFAULT_PIN` | Text | `333` |
 5. **GitHub Actions**: المستودع ← Settings ← Actions ← General ← Workflow permissions ← **Read and write** ← Save.
-6. افتح رابط الـ Worker (مثل `https://iq-admin.اسمك.workers.dev`) وادخل بالرمز 333، ثم غيّره من «الدخول والأمان».
+6. افتح رابط الـ Worker (مثل `https://medcare-admin.اسمك.workers.dev`) وادخل بالرمز 333، ثم غيّره من «الدخول والأمان».
 
-> لربط اللوحة بدومين خاص (مثل `admin.iqconstruction.sa`): Worker ← Settings ← Domains & Routes.
+> لربط اللوحة بدومين خاص (مثل `admin.medcare.sa`): Worker ← Settings ← Domains & Routes.
 
 ## بعد تعديل حقول الموقع
 إذا أضفت حقولاً جديدة في `.pages.yml`، شغّل `node admin/build.mjs` ثم الصق `admin/dist/worker.js` الجديد في Cloudflare.
